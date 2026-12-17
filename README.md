@@ -11,6 +11,12 @@ FoldKit is a headless Kotlin Multiplatform (KMP) library for adaptive window cla
 - **Honest Capability Reporting:** Never fabricates hardware state or hardcodes device models. Missing sensors or OS APIs (such as folding posture on iOS or non-foldable phones) are reported transparently as `UNSUPPORTED` / `UNAVAILABLE` with `FoldPosture.UNKNOWN`.
 - **Complete UI Freedom:** Optional integration modules (`foldkit-android`, `foldkit-compose`, `foldkit-swiftui`) bind lifecycle and reactive flows without imposing navigation frameworks, Material themes, or widget lock-in.
 
+## Screenshots (`samples/android-compose`)
+
+| Live Hardware (Default Mode — Compact) | Custom Mode (Medium 2-Pane Split) | Tabletop Posture (Half-Opened Horizontal) |
+|---|---|---|
+| ![Live Default Mode](docs/screenshots/foldkit-live-default.png) | ![Custom Medium 2-Pane](docs/screenshots/foldkit-custom-medium.png) | ![Tabletop Half-Opened](docs/screenshots/foldkit-sim-tabletop.png) |
+
 ## Architecture
 
 ```mermaid
