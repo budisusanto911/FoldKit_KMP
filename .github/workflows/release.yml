@@ -1,0 +1,46 @@
+name: Release Readiness
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version tag (e.g., 0.1.0-alpha01)"
+        required: true
+        type: string
+
+jobs:
+  verify-and-stage:
+    name: Verify Artifacts & Build XCFramework
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Gradle
+        uses: gradle/gradle-build-action@v2
+
+      - name: Run Full Verification Suite
+        run: >
+          ./gradlew
+          :foldkit-core:jvmTest
+          :foldkit-core:testDebugUnitTest
+          :foldkit-core:iosSimulatorArm64Test
+          :foldkit-android:testDebugUnitTest
+          :foldkit-compose:jvmTest
+          :foldkit-compose:testDebugUnitTest
+          :samples:android-compose:assembleDebug
+
+      - name: Build Release XCFramework & Zip
+        run: |
+          ./gradlew :foldkit-core:assembleFoldKitCoreXCFramework -PVERSION_NAME=${{ inputs.version }}
+          cd foldkit-core/build/XCFrameworks/release
+          zip -r FoldKitCore-${{ inputs.version }}.xcframework.zip FoldKitCore.xcframework
+          shasum -a 256 FoldKitCore-${{ inputs.version }}.xcframework.zip
+
+      - name: Publish Staging Artifacts to Maven Local
+        run: ./gradlew publishToMavenLocal -PVERSION_NAME=${{ inputs.version }}

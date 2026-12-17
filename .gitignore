@@ -1,0 +1,25 @@
+# Gradle & build outputs
+.gradle/
+build/
+**/build/
+local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Swift / Xcode
+foldkit-swiftui/.build/
+foldkit-swiftui/.swiftpm/
+samples/ios-swiftui/DerivedData/
+samples/ios-swiftui/*.xcworkspace/xcuserdata/
+samples/ios-swiftui/*.xcodeproj/xcuserdata/
+*.xcframework/
+
+# Logs
+*.log
